@@ -1,471 +1,259 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
-     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
-     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<?xml version='1.0' encoding='utf-8'?>
 <robot name="jaka_pro16">
-    <!-- LINK -->
-    <link name="world" />
-
-    <link name="Link_0">
+  <!-- LINK -->
+  <link name="world" />
+  <link name="Link_0">
     <inertial>
-      <origin
-        xyz="0.00066883 2.1035E-05 0.030319"
-        rpy="0 0 0" />
-      <mass
-        value="2.2971" />
-      <inertia
-        ixx="0.0078544"
-        ixy="-5.8534E-06"
-        ixz="1.0075E-05"
-        iyy="0.0086528"
-        iyz="-3.5104E-07"
-        izz="0.015073" />
+      <origin xyz="0 0 0.026" rpy="0 0 0" />
+      <mass value="1.703" />
+      <inertia ixx="0.008" ixy="0" ixz="0" iyy="0.007" iyz="0" izz="0.014" />
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_0.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_0.STL" />
       </geometry>
       <material name="">
-        <color
-          rgba="0.84706 0.84706 0.84706 1" />
+        <color rgba="1 0.94902 0.79608 1" />
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_0.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_0.STL" />
       </geometry>
     </collision>
   </link>
-  <link
-    name="Link_1">
+  <!-- JOINT -->
+  <joint name="fixed" type="fixed">
+      <parent link="world" />
+      <child link="Link_0" />
+  </joint>
+  <link name="Link_1">
     <inertial>
-      <origin
-        xyz="-8.8598E-07 0.0056159 -0.0066183"
-        rpy="0 0 0" />
-      <mass
-        value="7.5342" />
-      <inertia
-        ixx="0.055309"
-        ixy="8.6463E-08"
-        ixz="1.4129E-07"
-        iyy="0.053715"
-        iyz="-0.00019613"
-        izz="0.037383" />
+      <origin xyz="0 0.002 -0.038" rpy="0 0 0" />
+      <mass value="14.72" />
+      <inertia ixx="0.089" ixy="0" ixz="0" iyy="0.088" iyz="0" izz="0.067" />
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_1.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_1.STL" />
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.84706 0.84706 0.84706 1" />
+      <material name="">
+        <color rgba="0.97255 0.96863 1 1" />
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_1.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_1.STL" />
       </geometry>
     </collision>
   </link>
- <link
-    name="Link_2">
+  <joint name="joint_1" type="revolute">
+    <origin xyz="0 0 0.1965" rpy="0 0 0" />
+    <parent link="Link_0" />
+    <child link="Link_1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-6.2832" upper="6.2832" effort="10000" velocity="2.09" />
+  </joint>
+  <link name="Link_2">
     <inertial>
-      <origin
-        xyz="0.34322 -1.5035E-07 -0.22974"
-        rpy="0 0 0" />
-      <mass
-        value="22.704" />
-      <inertia
-        ixx="0.10389"
-        ixy="-3.2682E-06"
-        ixz="0.010995"
-        iyy="2.2488"
-        iyz="8.2896E-08"
-        izz="2.225" />
+      <origin xyz="0.337 0 -0.206" rpy="0 0 0" />
+      <mass value="33.518" />
+      <inertia ixx="0.172" ixy="0.004" ixz="-0.029" iyy="4.331" iyz="0" izz="4.297" />
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_2.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_2.STL" />
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.84706 0.84706 0.84706 1" />
+      <material name="">
+        <color rgba="0.97255 0.96863 1 1" />
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_2.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_2.STL" />
       </geometry>
     </collision>
   </link>
-
-  <link
-    name="Link_3">
+  <joint name="joint_2" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 0 0" />
+    <parent link="Link_1" />
+    <child link="Link_2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.4835" upper="4.6251" effort="12000" velocity="2.09" />
+  </joint>
+  <link name="Link_3">
     <inertial>
-      <origin
-        xyz="0.36002 -1.7177E-07 -0.027486"
-        rpy="0 0 0" />
-      <mass
-        value="7.4564" />
-      <inertia
-        ixx="0.018335"
-        ixy="-3.2861E-07"
-        ixz="-0.034245"
-        iyy="0.53162"
-        iyz="4.6068E-08"
-        izz="0.52485" />
+      <origin xyz="0.48 0 -0.038" rpy="0 0 0" />
+      <mass value="8.088" />
+      <inertia ixx="0.021" ixy="0" ixz="0.01" iyy="0.565" iyz="0" izz="0.56" />
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_3.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_3.STL" />
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.84706 0.84706 0.84706 1" />
+      <material name="">
+        <color rgba="0.97255 0.96863 1 1" />
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_3.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_3.STL" />
       </geometry>
     </collision>
   </link>
-  
-  <link
-    name="Link_4">
+  <joint name="joint_3" type="revolute">
+    <origin xyz="0.819 0 0" rpy="0 0 0" />
+    <parent link="Link_2" />
+    <child link="Link_3" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.0543" upper="3.0543" effort="12000" velocity="2.09" />
+  </joint>
+  <link name="Link_4">
     <inertial>
-      <origin
-        xyz="-1.0549E-07 -0.001543 0.0033244"
-        rpy="0 0 0" />
-      <mass
-        value="1.9271" />
-      <inertia
-        ixx="0.0056362"
-        ixy="1.9641E-09"
-        ixz="2.1723E-08"
-        iyy="0.0038863"
-        iyz="1.6853E-06"
-        izz="0.0054826" />
+      <origin xyz="0 -0.031 0.001" rpy="0 0 0" />
+      <mass value="3.977" />
+      <inertia ixx="0.008" ixy="0" ixz="0" iyy="0.007" iyz="0" izz="0.008" />
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_4.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_4.STL" />
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.84706 0.84706 0.84706 1" />
+      <material name="">
+        <color rgba="0.97255 0.96863 1 1" />
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_4.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_4.STL" />
       </geometry>
     </collision>
   </link>
- 
-  <link
-    name="Link_5">
+  <joint name="joint_4" type="revolute">
+    <origin xyz="0.687 0 -0.158" rpy="0 0 0" />
+    <parent link="Link_3" />
+    <child link="Link_4" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.4835" upper="4.6251" effort="8000" velocity="3.14" />
+  </joint>
+  <link name="Link_5">
     <inertial>
-      <origin
-        xyz="-2.1946E-07 -0.00070175 -0.0032303"
-        rpy="0 0 0" />
-      <mass
-        value="1.9835" />
-      <inertia
-        ixx="0.0060249"
-        ixy="-7.5051E-09"
-        ixz="-5.2034E-08"
-        iyy="0.0039779"
-        iyz="1.5982E-05"
-        izz="0.0058703" />
+      <origin xyz="0 0.031 -0.001" rpy="0 0 0" />
+      <mass value="3.977" />
+      <inertia ixx="0.008" ixy="0" ixz="0" iyy="0.007" iyz="0" izz="0.008" />
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_5.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_5.STL" />
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.84706 0.84706 0.84706 1" />
+      <material name="">
+        <color rgba="0.97255 0.96863 1 1" />
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_5.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_5.STL" />
       </geometry>
     </collision>
   </link>
-
-  <link
-    name="Link_6">
+  <joint name="joint_5" type="revolute">
+    <origin xyz="0 -0.14415 0" rpy="1.5708 0 0" />
+    <parent link="Link_4" />
+    <child link="Link_5" />
+    <axis xyz="0 0 1" />
+    <limit lower="-6.2832" upper="6.2832" effort="8000" velocity="3.14" />
+  </joint>
+  <link name="Link_6">
     <inertial>
-      <origin
-        xyz="0.00013752 -0.00019981 -0.026598"
-        rpy="0 0 0" />
-      <mass
-        value="0.42159" />
-      <inertia
-        ixx="0.00039872"
-        ixy="-1.1269E-06"
-        ixz="-1.9314E-07"
-        iyy="0.00040609"
-        iyz="7.9158E-08"
-        izz="0.00068642" />
+      <origin xyz="0 0 -0.022" rpy="0 0 0" />
+      <mass value="0.286" />
+      <inertia ixx="0.0002238372597" ixy="7.263546269e-06" ixz="-5.93599403e-06" iyy="0.0002126089851" iyz="-3.303769552e-05" izz="0.0003435551522" />
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_6.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_6.STL" />
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.84706 0.84706 0.84706 1" />
+      <material name="">
+        <color rgba="0 0 0 1" />
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_6.STL" />
+        <mesh filename="package://jaka_description/meshes/jaka_pro16_meshes/Link_6.STL" />
       </geometry>
     </collision>
   </link>
-
-<!-- JOINT -->
-    <joint name="fixed" type="fixed">
-        <parent link="world" />
-        <child link="Link_0" />
-    </joint>
-
- <joint
-    name="joint_1"
-    type="revolute">
-    <origin
-      xyz="0 0 0.1965"
-      rpy="0 0 0" />
-    <parent
-      link="Link_0" />
-    <child
-      link="Link_1" />
-    <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-6.28"
-      upper="6.28"
-      effort="10000"
-      velocity="2.09" />
+  <joint name="joint_6" type="revolute">
+    <origin xyz="0 0.12665 0" rpy="-1.5708 0 0" />
+    <parent link="Link_5" />
+    <child link="Link_6" />
+    <axis xyz="0 0 1" />
+    <limit lower="-6.2832" upper="6.2832" effort="8000" velocity="3.14" />
   </joint>
-  
-  <joint
-    name="joint_2"
-    type="revolute">
-    <origin
-      xyz="0 0 0"
-      rpy="1.5708 0 0" />
-    <parent
-      link="Link_1" />
-    <child
-      link="Link_2" />
-    <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-1.48"
-      upper="4.62"
-      effort="12000"
-      velocity="2.09" />
-  </joint>
-
-<joint
-    name="joint_3"
-    type="revolute">
-    <origin
-      xyz="0.819 0 0"
-      rpy="0 0 0" />
-    <parent
-      link="Link_2" />
-    <child
-      link="Link_3" />
-    <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-3.05"
-      upper="3.05"
-      effort="12000"
-      velocity="2.09" />
-  </joint>
-
- <joint
-    name="joint_4"
-    type="revolute">
-    <origin
-      xyz="0.687 0 -0.15801"
-      rpy="0 0 0" />
-    <parent
-      link="Link_3" />
-    <child
-      link="Link_4" />
-    <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-1.48"
-      upper="4.62"
-      effort="8000"
-      velocity="3.14" />
-  </joint>
-
-  <joint
-    name="joint_5"
-    type="revolute">
-    <origin
-      xyz="0 -0.14415 0"
-      rpy="1.5708 0 0" />
-    <parent
-      link="Link_4" />
-    <child
-      link="Link_5" />
-    <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-6.28"
-      upper="6.28"
-      effort="8000"
-      velocity="3.14" />
-  </joint>
-
-  <joint
-    name="joint_6"
-    type="revolute">
-    <origin
-      xyz="0 0.12665 0"
-      rpy="-1.5708 0 0" />
-    <parent
-      link="Link_5" />
-    <child
-      link="Link_6" />
-    <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-6.28"
-      upper="6.28"
-      effort="8000"
-      velocity="3.14" />
-  </joint>
-
-  <transmission name="trans_joint_1">
+  <transmission name="joint_1_trans">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="joint_1">
       <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
     </joint>
     <actuator name="joint_1_motor">
-      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
   </transmission>
-  <transmission name="trans_joint_2">
+  <transmission name="joint_2_trans">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="joint_2">
       <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
     </joint>
     <actuator name="joint_2_motor">
-      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
   </transmission>
-  <transmission name="trans_joint_3">
+  <transmission name="joint_3_trans">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="joint_3">
       <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
     </joint>
     <actuator name="joint_3_motor">
-      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
   </transmission>
-  <transmission name="trans_joint_4">
+  <transmission name="joint_4_trans">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="joint_4">
       <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
     </joint>
     <actuator name="joint_4_motor">
-      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
   </transmission>
-  <transmission name="trans_joint_5">
+  <transmission name="joint_5_trans">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="joint_5">
       <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
     </joint>
     <actuator name="joint_5_motor">
-      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
   </transmission>
-  <transmission name="trans_joint_6">
+  <transmission name="joint_6_trans">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="joint_6">
       <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
     </joint>
     <actuator name="joint_6_motor">
-      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
   </transmission>
@@ -477,7 +265,8 @@
         </ros>
       <parameters>$(find jaka_pro16_moveit_config)/config/ros2_controllers.yaml</parameters>
       <robotNamespace>/</robotNamespace>
+      <!-- <legacyModeNS>true</legacyModeNS>
+      <robotSimType>gazebo_ros_control/DefaultRobotHWSim</robotSimType> -->
     </plugin>
   </gazebo>
-
 </robot>
